@@ -1,0 +1,13 @@
+# Applies to the client/nginx image build, whose context is the repo root
+# (needed so that stage can also COPY infra/nginx/default.conf).
+**/node_modules
+**/dist
+**/.git
+**/.env
+**/.env.local
+**/*.log
+**/.DS_Store
+**/__pycache__
+**/*.pyc
+**/.venv
+**/venv
