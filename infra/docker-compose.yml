@@ -28,7 +28,7 @@ services:
       - REDIS_URL=redis://redis:6379
       - MONGO_URI=mongodb://mongo:27017/rapidresponse
       - CORS_ORIGIN=http://localhost
-      - JWT_SECRET=${JWT_SECRET:-dev-only-insecure-secret-change-me}
+      - JWT_SECRET=${JWT_SECRET:?Set JWT_SECRET in infra/.env}
     depends_on:
       redis:
         condition: service_healthy
@@ -44,7 +44,7 @@ services:
       - REDIS_URL=redis://redis:6379
       - MONGO_URI=mongodb://mongo:27017/rapidresponse
       - CORS_ORIGIN=http://localhost
-      - JWT_SECRET=${JWT_SECRET:-dev-only-insecure-secret-change-me}
+      - JWT_SECRET=${JWT_SECRET:?Set JWT_SECRET in infra/.env}
     depends_on:
       redis:
         condition: service_healthy
@@ -60,7 +60,7 @@ services:
       - REDIS_URL=redis://redis:6379
       - MONGO_URI=mongodb://mongo:27017/rapidresponse
       - CORS_ORIGIN=http://localhost
-      - JWT_SECRET=${JWT_SECRET:-dev-only-insecure-secret-change-me}
+      - JWT_SECRET=${JWT_SECRET:?Set JWT_SECRET in infra/.env}
     depends_on:
       redis:
         condition: service_healthy
