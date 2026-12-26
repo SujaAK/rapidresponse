@@ -60,4 +60,4 @@ jobs:
     needs: [client, server, asr]
     steps:
       - uses: actions/checkout@v4
-      - run: docker compose -f infra/docker-compose.yml config
+      - run: JWT_SECRET=ci-test-placeholder docker compose -f infra/docker-compose.yml config
