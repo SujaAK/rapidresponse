@@ -1,3 +1,4 @@
+import { API_URL } from '../config';
 import { createContext, useContext, useState, useCallback, useEffect } from 'react';
 
 const AuthContext = createContext(null);
@@ -16,7 +17,7 @@ export function AuthProvider({ children }) {
       setChecking(false);
       return;
     }
-    fetch('/api/auth/me', { headers: { Authorization: `Bearer ${token}` } })
+    fetch(API_URL + '/api/auth/me', { headers: { Authorization: `Bearer ${token}` } })
       .then((res) => {
         if (!res.ok) throw new Error('Session expired');
         return res.json();

@@ -1,3 +1,4 @@
+import { API_URL } from '../config';
 import { useState, useEffect, useCallback, useMemo } from 'react';
 import { io } from 'socket.io-client';
 import { 
@@ -69,7 +70,7 @@ export default function DashboardPage() {
   const fetchIncidents = useCallback(async (isManualRefresh = false) => {
     if (isManualRefresh) setLoading(true);
     try {
-      const res = await fetch('/api/incidents', {
+      const res = await fetch(API_URL + '/api/incidents', {
         headers: { Authorization: `Bearer ${token}` },
       });
       if (res.status === 401) {
@@ -95,7 +96,7 @@ export default function DashboardPage() {
 
   // Live WebSocket updates
   useEffect(() => {
-    const socket = io(window.location.origin, { auth: { token } });
+    const socket = io(API_URL || window.location.origin, { auth: { token } });
 
     socket.on('incident:new', (inc) => {
       setIncidents((prev) => [inc, ...prev]);
@@ -124,7 +125,7 @@ export default function DashboardPage() {
 
   const handleStatusChange = async (incident, newStatus) => {
     try {
-      const res = await fetch(`/api/incidents/${incident._id}/status`, {
+      const res = await fetch(API_URL + API_URL + `/api/incidents/${incident._id}/status`, {
         method: 'PATCH',
         headers: {
           'Content-Type': 'application/json',

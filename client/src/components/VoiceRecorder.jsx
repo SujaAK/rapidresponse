@@ -1,3 +1,4 @@
+import { ASR_URL } from '../config';
 import { useState, useRef, useEffect } from 'react';
 import { Mic, MicOff, Loader, Sparkles } from 'lucide-react';
 
@@ -105,7 +106,7 @@ export default function VoiceRecorder({ onTranscription }) {
     try {
       const formData = new FormData();
       formData.append('file', blob, 'recording.webm');
-      const res = await fetch('/api/asr/transcribe', {
+      const res = await fetch(ASR_URL + '/api/asr/transcribe', {
         method: 'POST',
         body: formData,
       });

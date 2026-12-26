@@ -1,3 +1,4 @@
+import { API_URL } from '../config';
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { 
@@ -77,7 +78,7 @@ export default function ReportPage() {
     }
     setSubmitting(true);
     try {
-      const res = await fetch('/api/incidents', {
+      const res = await fetch(API_URL + '/api/incidents', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(form),

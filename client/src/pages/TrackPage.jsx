@@ -1,3 +1,4 @@
+import { API_URL } from '../config';
 import { useState, useEffect, useCallback } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { 
@@ -28,7 +29,7 @@ export default function TrackPage() {
     setLoading(true);
     setError('');
     try {
-      const res = await fetch(`/api/track/${tid}`);
+      const res = await fetch(API_URL + `/api/track/${tid}`);
       if (!res.ok) throw new Error('Not found');
       const data = await res.json();
       setIncident(data);
@@ -50,7 +51,7 @@ export default function TrackPage() {
 
   useEffect(() => {
     if (!incident?.trackingId) return;
-    const socket = io(window.location.origin);
+    const socket = io(API_URL || window.location.origin);
     socket.emit('track:join', incident.trackingId);
     socket.on('incident:updated', (updated) => {
       if (updated.trackingId === incident.trackingId) {
